@@ -1,7 +1,7 @@
 @baseUrl = http://localhost:3001
 # GANTI nilai di bawah dengan id kategori milikmu:
 # jalankan request #2 (buat kategori) dulu, lalu salin "id" dari respons.
-@categoryId = ISI_DENGAN_ID_KATEGORI
+@categoryId = 4482bfd8-5625-4f1f-b768-eab06b13f497
 @productId = {{createProduct.response.body.id}}
 
 ### 1. Daftar kategori
