@@ -31,6 +31,11 @@ interface ProductFilter {
 }
 
 export const api = {
+  askAi: (question: string) =>
+    request<{ answer: string }>("/ai/ask", {
+      method: "POST",
+      body: JSON.stringify({ question }),
+    }),
   getCategories: () => request<Category[]>("/categories"),
   createCategory: (name: string) =>
     request<Category>("/categories", {

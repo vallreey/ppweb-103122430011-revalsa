@@ -60,3 +60,9 @@ Content-Type: application/json
 
 ### G4. Hapus kategori yang masih punya produk (harus 400)
 DELETE {{baseUrl}}/categories/{{categoryId}}
+
+### Tanya AI tentang inventaris
+POST {{baseUrl}}/ai/ask
+Content-Type: application/json
+
+{ "question": "Produk apa saja yang stoknya menipis?" }

@@ -34,6 +34,9 @@ function App() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [newCategory, setNewCategory] = useState("");
   const [error, setError] = useState("");
+  const [aiQuestion, setAiQuestion] = useState("");
+  const [aiAnswer, setAiAnswer] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
 
   async function loadCategories() {
     setCategories(await api.getCategories());
@@ -120,6 +123,22 @@ function App() {
     }
   }
 
+  async function handleAskAi(e: FormEvent) {
+    e.preventDefault();
+    if (!aiQuestion.trim() || aiLoading) return;
+    setAiLoading(true);
+    setAiAnswer("");
+    setError("");
+    try {
+      const result = await api.askAi(aiQuestion.trim());
+      setAiAnswer(result.answer);
+    } catch (err) {
+      setError(toMessage(err));
+    } finally {
+      setAiLoading(false);
+    }
+  }
+
   async function handleDeleteCategory(c: Category) {
     if (!confirm(`Hapus kategori "${c.name}"?`)) return;
     setError("");
@@ -135,6 +154,34 @@ function App() {
   return (
     <div className="container">
       <h1>Inventaris Toko</h1>
+
+      <section className="card ai-card">
+        <h2>Asisten AI Inventaris</h2>
+        <p>
+          Tanyakan tentang stok, produk, kategori, atau rekomendasi restok
+          berdasarkan data inventaris.
+        </p>
+        <form className="ai-form" onSubmit={handleAskAi}>
+          <textarea
+            aria-label="Pertanyaan untuk asisten AI"
+            maxLength={1000}
+            placeholder="Contoh: Produk apa saja yang stoknya menipis?"
+            value={aiQuestion}
+            onChange={(e) => setAiQuestion(e.target.value)}
+            required
+            rows={3}
+          />
+          <button type="submit" disabled={aiLoading || !aiQuestion.trim()}>
+            {aiLoading ? "Sedang berpikir..." : "Tanya AI"}
+          </button>
+        </form>
+        {aiAnswer && (
+          <div className="ai-answer" aria-live="polite">
+            <strong>Jawaban</strong>
+            <p>{aiAnswer}</p>
+          </div>
+        )}
+      </section>
 
       {error && (
         <div className="error">
